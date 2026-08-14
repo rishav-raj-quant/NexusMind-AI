@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusMind AI - Visual Multi-Agent Thought Canvas & AI Workbench</title>
+  <meta name="description" content="A spatial visual workspace for orchestrating multi-agent AI pipelines, real-time reasoning graphs, and live UI execution sandboxes.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Dynamic Particle Canvas Background -->
+  <canvas id="particle-canvas"></canvas>
+
+  <div id="app">
+    <!-- Top Glassmorphic Navigation Bar -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00F2FE"/>
+                <stop offset="1" stop-color="#4FACFE"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">NexusMind<span class="highlight">.AI</span></span>
+          <span class="brand-badge">Multi-Agent Studio v2.5</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="preset-selector">
+          <label for="workflow-select">Pipeline Template:</label>
+          <select id="workflow-select">
+            <option value="web-app">⚡ Full-Stack Web App Generator</option>
+            <option value="code-auditor">🛡️ AI Security & Performance Auditor</option>
+            <option value="research-agent">🔬 Multimodal Research Synthesizer</option>
+            <option value="storyboard">🎨 Creative Storyboard & Prompt Architect</option>
+          </select>
+          <button id="btn-load-preset" class="btn btn-secondary">Load Pipeline</button>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-settings" class="btn btn-icon" title="API Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>Config</span>
+        </button>
+        <button id="btn-clear" class="btn btn-secondary">Clear Canvas</button>
+        <button id="btn-export" class="btn btn-secondary">Export JSON</button>
+        <button id="btn-run" class="btn btn-primary btn-glow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Run Pipeline</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <main class="workspace">
+      <!-- Left Toolbar Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <h3>Agent Library</h3>
+          <p class="section-desc">Drag or click to spawn agent nodes on the canvas</p>
+          <div class="agent-nodes-list">
+            <div class="agent-card-item" draggable="true" data-type="planner">
+              <div class="agent-icon planner">🧠</div>
+              <div class="agent-info">
+                <span class="agent-name">Master Planner</span>
+                <span class="agent-role">Decomposes requirements & architectures</span>
+              </div>
+            </div>
+            <div class="agent-card-item" draggable="true" data-type="researcher">
+              <div class="agent-icon researcher">🔬</div>
+              <div class="agent-info">
+                <span class="agent-name">Deep Researcher</span>
+                <span class="agent-role">Retrieves facts & domain context</span>
+              </div>
+            </div>
+            <div class="agent-card-item" draggable="true" data-type="coder">
+              <div class="agent-icon coder">⚡</div>
+              <div class="agent-info">
+                <span class="agent-name">Full-Stack Architect</span>
+                <span class="agent-role">Generates clean HTML/CSS/JS code</span>
+              </div>
+            </div>
+            <div class="agent-card-item" draggable="true" data-type="vision">
+              <div class="agent-icon vision">👁️</div>
+              <div class="agent-info">
+                <span class="agent-name">Vision Analyst</span>
+                <span class="agent-role">Analyzes layout & aesthetic structure</span>
+              </div>
+            </div>
+            <div class="agent-card-item" draggable="true" data-type="synthesizer">
+              <div class="agent-icon synthesizer">🎯</div>
+              <div class="agent-info">
+                <span class="agent-name">Executive Synthesizer</span>
+                <span class="agent-role">Merges agent outputs into final payload</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Canvas Tools</h3>
+          <div class="tool-buttons">
+            <button id="btn-zoom-in" class="btn btn-tool" title="Zoom In">+</button>
+            <button id="btn-zoom-out" class="btn btn-tool" title="Zoom Out">-</button>
+            <button id="btn-reset-view" class="btn btn-tool" title="Reset Camera">Reset</button>
+            <button id="btn-auto-layout" class="btn btn-tool" title="Auto Align Nodes">Auto-Align</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section stats-box">
+          <div class="stat-item">
+            <span class="stat-label">Active Nodes</span>
+            <span id="stat-node-count" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Connections</span>
+            <span id="stat-conn-count" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Pipeline Status</span>
+            <span id="stat-status" class="stat-value status-idle">Ready</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Visual Spatial Canvas -->
+      <section class="canvas-viewport" id="viewport">
+        <!-- SVG Connections Layer -->
+        <svg id="svg-connections"></svg>
+        
+        <!-- Interactive Nodes Container -->
+        <div id="canvas-container" class="canvas-container">
+          <!-- Canvas Nodes rendered here dynamically -->
+        </div>
+
+        <!-- Canvas Instructions Overlay -->
+        <div id="canvas-empty-notice" class="empty-notice">
+          <div class="notice-icon">✨</div>
+          <h2>Spatial Multi-Agent Thought Canvas</h2>
+          <p>Drag agents from the left panel onto the workspace or click <strong>Load Pipeline</strong> above to start.</p>
+          <div class="hint-badges">
+            <span>Mouse Drag to Move Nodes</span>
+            <span>Click Port to Connect Nodes</span>
+            <span>Shift + Scroll to Zoom</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right/Bottom Execution & Preview Workbench -->
+      <aside class="workbench-panel" id="workbench">
+        <div class="workbench-header">
+          <div class="workbench-tabs">
+            <button class="tab-btn active" data-tab="logs">
+              <span>💬 Agent Reasoning Stream</span>
+              <span id="log-count-badge" class="badge">0</span>
+            </button>
+            <button class="tab-btn" data-tab="preview">
+              <span>🖥️ Interactive UI Sandbox</span>
+              <span class="badge badge-pulse">LIVE</span>
+            </button>
+            <button class="tab-btn" data-tab="code">
+              <span>📄 Generated Code</span>
+            </button>
+          </div>
+          <button id="btn-toggle-workbench" class="btn btn-icon btn-sm" title="Toggle Panel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+        </div>
+
+        <div class="workbench-content">
+          <!-- Tab 1: Reasoning Log Stream -->
+          <div class="tab-pane active" id="tab-logs">
+            <div id="log-stream" class="log-stream">
+              <div class="log-entry system">
+                <span class="time">[System]</span>
+                <span class="msg">NexusMind AI Engine ready. Load a workflow preset or drag agent nodes to execute multi-agent reasoning loops.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Live UI Sandbox Frame -->
+          <div class="tab-pane" id="tab-preview">
+            <div class="sandbox-container">
+              <div class="sandbox-toolbar">
+                <span class="sandbox-title">Web Component Output Sandbox</span>
+                <div class="sandbox-actions">
+                  <button id="btn-refresh-sandbox" class="btn btn-sm btn-secondary">Reload Frame</button>
+                  <button id="btn-open-newtab" class="btn btn-sm btn-secondary">Open in New Tab</button>
+                </div>
+              </div>
+              <iframe id="sandbox-iframe" title="Interactive UI Sandbox" sandbox="allow-scripts allow-modals"></iframe>
+            </div>
+          </div>
+
+          <!-- Tab 3: Code Output -->
+          <div class="tab-pane" id="tab-code">
+            <div class="code-editor-container">
+              <div class="editor-header">
+                <span id="code-lang-label">HTML / CSS / JS Bundle</span>
+                <button id="btn-copy-code" class="btn btn-sm btn-secondary">Copy Code</button>
+              </div>
+              <pre><code id="code-output">// Pipeline output will appear here after execution...</code></pre>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>NexusMind Engine Configuration</h3>
+        <button id="btn-close-modal" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="input-mode">Execution Engine Mode:</label>
+          <select id="input-mode">
+            <option value="simulated">⚡ Autonomous Neural Simulation (Instant / No Key Required)</option>
+            <option value="gemini">✨ Gemini 1.5 Pro / Flash API (Live AI Processing)</option>
+          </select>
+        </div>
+        <div class="form-group" id="api-key-group" style="display: none;">
+          <label for="input-api-key">Gemini API Key:</label>
+          <input type="password" id="input-api-key" placeholder="AIzaSy..." autocomplete="off">
+          <small>Stored locally in your browser storage only. Never sent to third parties.</small>
+        </div>
+        <div class="form-group">
+          <label for="input-speed">Simulation Step Delay (ms):</label>
+          <input type="number" id="input-speed" min="200" max="3000" value="800">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-settings" class="btn btn-primary">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="src/agents.js"></script>
+  <script src="src/canvas.js"></script>
+  <script src="src/aiEngine.js"></script>
+  <script src="src/sandbox.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
