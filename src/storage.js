@@ -17,7 +17,8 @@ window.NexusStorage = {
 
   saveSettings(settings) {
     try {
-      localStorage.setItem(this.SETTINGS_KEY, JSON.stringify(settings));
+      const safeSettings = { ...settings, apiKey: '' };
+      localStorage.setItem(this.SETTINGS_KEY, JSON.stringify(safeSettings));
     } catch (e) {
       console.error("Storage error:", e);
     }
