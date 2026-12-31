@@ -9,7 +9,16 @@ window.NexusStorage = {
   getSettings() {
     try {
       const data = localStorage.getItem(this.SETTINGS_KEY);
-      return data ? JSON.parse(data) : { mode: 'simulated', apiKey: '', speed: 800 };
+      const settings = data
+        ? JSON.parse(data)
+        : { mode: 'simulated', apiKey: '', speed: 800 };
+
+      if (settings.apiKey) {
+        settings.apiKey = '';
+        localStorage.setItem(this.SETTINGS_KEY, JSON.stringify(settings));
+      }
+
+      return settings;
     } catch (e) {
       return { mode: 'simulated', apiKey: '', speed: 800 };
     }
