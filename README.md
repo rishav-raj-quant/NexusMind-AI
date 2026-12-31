@@ -1,96 +1,42 @@
-# ⚡ NexusMind AI — Visual Multi-Agent Thought Canvas & AI Workbench
+# NexusMind AI — Browser-Based Agent Workflow Demo
 
-<p align="center">
-  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License MIT">
-  <img src="https://img.shields.io/badge/JavaScript-ES6+-yellow.svg" alt="JavaScript ES6+">
-  <img src="https://img.shields.io/badge/UI-Glassmorphic_Dark-00F2FE.svg" alt="Glassmorphic Dark Theme">
-  <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen.svg" alt="PRs Welcome">
-</p>
+NexusMind is a static browser application for arranging workflow nodes on a canvas and previewing their outputs in a sandboxed iframe.
 
-> **NexusMind AI** is an interactive spatial canvas and multi-agent orchestration studio designed for building, visually connecting, and executing complex AI reasoning pipelines in real time with an embedded live UI execution sandbox.
+## What the app currently does
 
----
+- Add, move and connect planner, researcher, coder, vision and synthesizer nodes.
+- Save and export the canvas layout as JSON.
+- Order connected nodes using a topological sort. If a cycle is present, the app falls back to the visible node order.
+- Run a simulated workflow with preset responses.
+- Optionally send prompts directly to the Google Gemini 1.5 Flash API when a user supplies an API key.
+- Render returned HTML inside an iframe with a sandbox attribute.
 
-## 🌟 Key Highlights & Features
+## Execution modes
 
-- 🧠 **Spatial Multi-Agent Canvas**: Drag-and-drop infinite node grid for visual agent chain composition.
-- ⚡ **Real-Time Agent Reasoning Stream**: Live step-by-step stream inspecting how agents break down user prompts into architectures.
-- 🖥️ **Interactive Live UI Sandbox**: Embedded HTML/CSS/JS sandbox executing synthesized web application components directly inside the browser.
-- 🔮 **Pre-Packaged Workflow Pipelines**:
-  - `⚡ Full-Stack Web App Generator`
-  - `🛡️ AI Security & Performance Auditor`
-  - `🔬 Multimodal Research Synthesizer`
-  - `🎨 Creative Storyboard & Prompt Architect`
-- ⚙️ **Dual Execution Modes**:
-  - **Autonomous Neural Simulation Mode** (Instant execution out-of-the-box, no API key required).
-  - **Gemini 1.5 Pro / Flash API Mode** (Live multimodal model integration).
-- 🎨 **Glassmorphic Dark Interface**: Custom CSS design system, animated connection pulses, and glowing canvas particle background.
+### Simulated mode
 
----
+The simulated mode does not call an LLM, search the web, retrieve documents, inspect screenshots or run accessibility checks. It returns preset notes and a fixed HTML example. The visual node is labelled as not evaluated; no accuracy, latency or accessibility score is calculated.
 
-## 📐 System Architecture
+### Gemini API mode
 
-```
-                       ┌──────────────────────────────────────────────┐
-                       │           NexusMind Spatial Canvas            │
-                       └──────────────────────┬───────────────────────┘
-                                              │
-                    ┌─────────────────────────┼─────────────────────────┐
-                    ▼                         ▼                         ▼
-         ┌────────────────────┐    ┌────────────────────┐    ┌────────────────────┐
-         │   Master Planner   │───►│  Full-Stack Coder  │───►│ Vision Analyst     │
-         └────────────────────┘    └────────────────────┘    └────────────────────┘
-                    │                         │                         │
-                    └─────────────────────────┼─────────────────────────┘
-                                              ▼
-                                 ┌────────────────────────┐
-                                 │  Executive Synthesizer │
-                                 └───────────┬────────────┘
-                                             │
-                                             ▼
-                             ┌────────────────────────────────┐
-                             │    Interactive Sandbox Frame   │
-                             └────────────────────────────────┘
-```
+The optional Gemini mode sends the prompt and preceding node context directly from the browser to the Gemini 1.5 Flash endpoint hard-coded in src/aiEngine.js. It does not connect to search, document retrieval, GitHub or other external tools. Check that the model endpoint is still supported before use.
 
----
+The API key is held in page memory while the app is open. The storage helper does not save the key to localStorage and clears any older saved key when settings are loaded. Requests containing the key are sent to Google. Use the app only on a trusted device and do not enter sensitive prompts.
 
-## 🚀 Quick Start Guide
+## Run locally
 
-### 1. Clone the repository
-```bash
-git clone https://github.com/Rishav-raj-github/NexusMind-AI.git
-cd NexusMind-AI
-```
+Serve the repository root with a local static web server, for example:
 
-### 2. Run locally using any HTTP server
+    python -m http.server 8080
 
-#### Using Python:
-```bash
-python -m http.server 8080
-```
-Then open `http://localhost:8080` in your browser.
+Then open:
 
-#### Using Node `npx serve`:
-```bash
-npx serve .
-```
+    http://localhost:8080
 
-#### Or open `index.html` directly:
-Double-click `index.html` in your file explorer to launch instantly!
+No build step or backend service is required.
 
----
+## Security and limitations
 
-## 🛠️ Usage & Controls
+The HTML preview runs in a sandboxed iframe. This is a browser demo, not a production agent platform. There is no server-side key management, authentication, audit logging, retrieval evaluation or deployment integration. The code-review and research workflow presets are prompt templates; they do not perform a security audit or source-backed research in simulated mode.
 
-- **Spawn Agents**: Drag any agent card from the left panel onto the canvas, or click on it to spawn.
-- **Connect Nodes**: Click and drag from an **Output Port** (cyan circle on the right of a node) to an **Input Port** (left of another node).
-- **Edit Prompts**: Click inside any node textarea to customize agent instructions.
-- **Run Pipeline**: Click **Run Pipeline** in the top navigation bar to trigger sequential agent reasoning.
-- **View Output**: Switch between **Agent Reasoning Stream**, **Interactive UI Sandbox**, and **Generated Code** in the bottom panel.
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
+There is no automated test suite in the repository at present. Review generated HTML before adapting it for another project.
