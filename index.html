@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NexusMind AI - Visual Multi-Agent Thought Canvas & AI Workbench</title>
-  <meta name="description" content="A spatial visual workspace for orchestrating multi-agent AI pipelines, real-time reasoning graphs, and live UI execution sandboxes.">
+  <title>NexusMind AI — Browser-Based Agent Workflow Demo</title>
+  <meta name="description" content="A browser-based canvas for arranging agent workflow nodes and previewing demo outputs in a sandboxed frame.">
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
         </div>
         <div class="brand-text">
           <span class="brand-title">NexusMind<span class="highlight">.AI</span></span>
-          <span class="brand-badge">Multi-Agent Studio v2.5</span>
+          <span class="brand-badge">Agent Workflow Demo</span>
         </div>
       </div>
 
@@ -232,13 +232,13 @@
           <label for="input-mode">Execution Engine Mode:</label>
           <select id="input-mode">
             <option value="simulated">⚡ Autonomous Neural Simulation (Instant / No Key Required)</option>
-            <option value="gemini">✨ Gemini 1.5 Pro / Flash API (Live AI Processing)</option>
+            <option value="gemini">✨ Gemini 1.5 Flash API (Direct Browser Request)</option>
           </select>
         </div>
         <div class="form-group" id="api-key-group" style="display: none;">
           <label for="input-api-key">Gemini API Key:</label>
           <input type="password" id="input-api-key" placeholder="AIzaSy..." autocomplete="off">
-          <small>Stored locally in your browser storage only. Never sent to third parties.</small>
+          <small>The key is used for direct requests to Google and is not saved by this app. Avoid shared devices.</small>
         </div>
         <div class="form-group">
           <label for="input-speed">Simulation Step Delay (ms):</label>
