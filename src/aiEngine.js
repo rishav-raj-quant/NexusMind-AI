@@ -267,12 +267,12 @@ class AIEngine {
     
     <div class="metrics">
       <div class="metric-box">
-        <div class="metric-val" id="val-1">99.4%</div>
-        <div class="metric-lbl">Agent Accuracy</div>
+        <div class="metric-val" id="val-1">Demo</div>
+        <div class="metric-lbl">Output Type</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val" id="val-2">42 ms</div>
-        <div class="metric-lbl">Latency Speed</div>
+        <div class="metric-val" id="val-2">Local</div>
+        <div class="metric-lbl">Preview Mode</div>
       </div>
     </div>
 
@@ -281,10 +281,8 @@ class AIEngine {
 
   <script>
     function triggerSim() {
-      const v1 = (98 + Math.random()).toFixed(1) + '%';
-      const v2 = Math.floor(30 + Math.random() * 20) + ' ms';
-      document.getElementById('val-1').innerText = v1;
-      document.getElementById('val-2').innerText = v2;
+      document.getElementById('val-1').innerText = 'Demo';
+      document.getElementById('val-2').innerText = 'Local';
     }
   </script>
 </body>
